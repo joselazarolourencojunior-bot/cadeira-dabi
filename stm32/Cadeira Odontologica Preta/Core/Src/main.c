@@ -42,7 +42,7 @@ typedef struct
 #define PT_MAX_MOVE_MS     60000U
 #define PT_FLASH_PAGE_SIZE 1024U
 #define PT_MEM_MAGIC       0x454D5450UL
-#define PT_MEM_VERSION     1UL
+#define PT_MEM_VERSION     2UL
 #define FLASHSIZE_BASE     0x1FFFF7E0UL
 
 #if defined(cuba_in2_GPIO_Port) && defined(cuba_in2_Pin)
