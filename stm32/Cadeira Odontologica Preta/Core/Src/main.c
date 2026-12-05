@@ -46,7 +46,7 @@ typedef struct
 #define PT_MAX_MOVE_MS     60000U
 #define PT_FLASH_PAGE_SIZE 1024U
 #define PT_MEM_MAGIC       0x454D5450UL
-#define PT_MEM_VERSION     3UL
+#define PT_MEM_VERSION     4UL
 #define FLASHSIZE_BASE     0x1FFFF7E0UL
 
 #if defined(cuba_in2_GPIO_Port) && defined(cuba_in2_Pin)
@@ -85,8 +85,8 @@ static DebouncedButton_t btnDesceEncosto = { desce_encosto_GPIO_Port,   desce_en
 static DebouncedButton_t btnSobeEncosto  = { desce_encostoA2_GPIO_Port, desce_encostoA2_Pin, 0, 0, 0 };
 static DebouncedButton_t btnDesceAssento = { desce_assento_GPIO_Port,   desce_assento_Pin,   0, 0, 0 };
 static DebouncedButton_t btnRefletor     = { bt_refletor_GPIO_Port,     bt_refletor_Pin,     0, 0, 0 };
-static DebouncedButton_t btnVZ           = { pt_GPIO_Port,              pt_Pin,              0, 0, 0 };
-static DebouncedButton_t btnPT           = { vz_GPIO_Port,              vz_Pin,              0, 0, 0 };
+static DebouncedButton_t btnVZ           = { vz_GPIO_Port,              vz_Pin,              0, 0, 0 };
+static DebouncedButton_t btnPT           = { pt_GPIO_Port,              pt_Pin,              0, 0, 0 };
 static DebouncedButton_t btnCuba         = { CUBA_IN_GPIO_Port,         CUBA_IN_Pin,         0, 0, 0 };
 
 static uint8_t prevSobeAssento = 0;
