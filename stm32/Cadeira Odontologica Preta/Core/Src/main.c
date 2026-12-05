@@ -33,7 +33,11 @@ typedef struct
 
 /* USER CODE BEGIN PD */
 #define BTN_DEBOUNCE_MS    50U
-#define PT_DEBOUNCE_MS     10U
+#define PT_DEBOUNCE_MS     50U
+#define PT_MIN_PRESS_MS    100U
+#define REFLETOR_BLINK_STEP_MS  200U
+#define REFLETOR_BLINK_COUNT    3U
+#define REFLETOR_BLINK_TOTAL_MS (REFLETOR_BLINK_STEP_MS * 2U * REFLETOR_BLINK_COUNT)
 #define AUTO_MOVEMENT_MS   60000U
 #define BTN_PRESSED_STATE  GPIO_PIN_RESET
 #define WATCHDOG_TOGGLE_MS 500U
@@ -408,8 +412,13 @@ static void UpdateNonMotorOutputs(void)
   }
 
   uint8_t refletorOut = (refletorOn && !refletorSuppressed) ? 1U : 0U;
-  if (HAL_GetTick() < refletorBlinkUntilMs)
-    refletorOut = (refletorOut ? 0U : 1U);
+  uint32_t tick = HAL_GetTick();
+  if (tick < refletorBlinkUntilMs)
+  {
+    uint32_t elapsed = REFLETOR_BLINK_TOTAL_MS - (refletorBlinkUntilMs - tick);
+    if (((elapsed / REFLETOR_BLINK_STEP_MS) % 2U) == 0U)
+      refletorOut = (refletorOut ? 0U : 1U);
+  }
   HAL_GPIO_WritePin(GPIOB, rele_refletor_Pin, refletorOut ? GPIO_PIN_SET : GPIO_PIN_RESET);
   HAL_GPIO_WritePin(out_cuba_GPIO_Port, out_cuba_Pin, cubaOutOn ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
@@ -507,7 +516,7 @@ int main(void)
             ptMemSeatMs = seatPosMs;
             ptMemBackMs = backPosMs;
             ptMemValid = 1U;
-            refletorBlinkUntilMs = now + 300U;
+            refletorBlinkUntilMs = now + REFLETOR_BLINK_TOTAL_MS;
           }
         }
         else
@@ -520,7 +529,7 @@ int main(void)
     if (fallPT && ptPressStartMs != 0U)
     {
       uint32_t held = now - ptPressStartMs;
-      if (!ptLongHandled && held < PT_LONG_PRESS_MS)
+      if (!ptLongHandled && held >= PT_MIN_PRESS_MS && held < PT_LONG_PRESS_MS)
       {
         if (systemState == SYSTEM_IDLE && referenceValid && ptMemValid)
         {
