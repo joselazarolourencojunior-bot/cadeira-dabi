@@ -42,7 +42,7 @@ typedef struct
 #define PT_MAX_MOVE_MS     60000U
 #define PT_FLASH_PAGE_SIZE 1024U
 #define PT_MEM_MAGIC       0x454D5450UL
-#define PT_MEM_VERSION     1UL
+#define PT_MEM_VERSION     2UL
 #define FLASHSIZE_BASE     0x1FFFF7E0UL
 
 #if defined(cuba_in2_GPIO_Port) && defined(cuba_in2_Pin)
@@ -254,8 +254,8 @@ static uint8_t PT_Mem_Save(int32_t seatMs, int32_t backMs)
 static void StartVoltaZero(uint32_t now)
 {
   StopAllMotors();
-  HAL_GPIO_WritePin(GPIOB, rele_desce_assento_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOB, rele_sobe_encosto_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOB, rele_sobe_assento_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOB, rele_desce_encosto_Pin, GPIO_PIN_SET);
   operationStartMs = now;
   systemState = SYSTEM_VOLTA_ZERO;
 }
@@ -312,8 +312,8 @@ static void StartPosicaoTrabalho(uint32_t now)
   if (!ptMemValid)
   {
     StopAllMotors();
-    HAL_GPIO_WritePin(GPIOB, rele_sobe_assento_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOB, rele_desce_encosto_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, rele_desce_assento_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, rele_sobe_encosto_Pin, GPIO_PIN_SET);
     recallSeatUntilMs = now + PT_MAX_MOVE_MS;
     recallBackUntilMs = now + PT_MAX_MOVE_MS;
     operationStartMs = now;
