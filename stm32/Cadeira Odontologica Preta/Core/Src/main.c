@@ -54,6 +54,15 @@ typedef struct
 #else
 #error "CUBA input pin not defined (expected cuba_in2_* or cuba_in_*)"
 #endif
+/* Saidas invertidas no chicote: sobe <-> desce (assento e encosto) */
+#undef  rele_sobe_assento_Pin
+#undef  rele_desce_assento_Pin
+#undef  rele_sobe_encosto_Pin
+#undef  rele_desce_encosto_Pin
+#define rele_sobe_assento_Pin  GPIO_PIN_11
+#define rele_desce_assento_Pin GPIO_PIN_0
+#define rele_sobe_encosto_Pin  GPIO_PIN_1
+#define rele_desce_encosto_Pin GPIO_PIN_3
 /* USER CODE END PD */
 
 /* USER CODE BEGIN PV */
