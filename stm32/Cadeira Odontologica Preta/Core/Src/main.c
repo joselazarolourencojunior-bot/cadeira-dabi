@@ -554,11 +554,11 @@ int main(void)
       refletorOn = (uint8_t)!refletorOn;
     }
 
-    if (edgeCuba && systemState == SYSTEM_IDLE)
+    if (edgeCuba)
     {
       if (now < cubaActiveUntilMs)
         cubaActiveUntilMs = now;
-      else
+      else if (systemState == SYSTEM_IDLE)
         cubaActiveUntilMs = now + CUBA_PULSE_MS;
     }
 
