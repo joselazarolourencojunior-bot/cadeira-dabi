@@ -41,7 +41,7 @@ typedef struct
 #define AUTO_MOVEMENT_MS   60000U
 #define BTN_PRESSED_STATE  GPIO_PIN_RESET
 #define WATCHDOG_TOGGLE_MS 500U
-#define CUBA_PULSE_MS      5000U
+#define CUBA_PULSE_MS      30000U
 #define PT_LONG_PRESS_MS   5000U
 #define PT_MAX_MOVE_MS     60000U
 #define PT_FLASH_PAGE_SIZE 1024U
@@ -556,9 +556,10 @@ int main(void)
 
     if (edgeCuba && systemState == SYSTEM_IDLE)
     {
-      if (cubaActiveUntilMs < now)
+      if (now < cubaActiveUntilMs)
         cubaActiveUntilMs = now;
-      cubaActiveUntilMs += CUBA_PULSE_MS;
+      else
+        cubaActiveUntilMs = now + CUBA_PULSE_MS;
     }
 
     cubaOutOn = (now < cubaActiveUntilMs) ? 1U : 0U;
